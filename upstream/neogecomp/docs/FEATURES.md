@@ -1,0 +1,122 @@
+# Features
+
+Every feature is a switch of its own, on the launcher's Features page and in the in-game menu. With every feature off
+a game runs exactly as the board runs it. `<id> --list-features` (for example `kof97 --list-features`) prints them all
+with their descriptions. Online, the host's choices of the ones that change play are the match's.
+
+| Group | Features |
+| --- | --- |
+| Game | Free play, Secret characters, Start in (Training), Run-ahead, Processor between frames, Countdown after the menu, Start (straight to the title) |
+| Training mode | Clock runs, Health refills, Power refills, Combo readout, Input history, Frame data, Frame meter, Practice point, Rewind, Fast forward, Input display |
+| Dummy | Dummy does, Coin records and replays, Recording slot, Recording starts, Replays start, Guards, Answers with the recording, Answers now and then |
+| Hit boxes | Hurt, attack, guard, push, throw and throwable boxes, projectiles' hurt boxes and attacks |
+| Cheats | Those of your own files, MAME's and FinalBurn Neo's: [CHEATS.md](CHEATS.md) (and the game's own, in the games that are not fighting games) |
+| Replays | Keep my matches; the replay viewer's controls bar, hit boxes, input display and history, frame data and meter, combo readout |
+| Display | Screen, Scaling, Shader (RetroArch's), Scanline direction, Aspect (4:3 or square pixels), Renderer (GPU or software), Full screen as, VSync, Input lag readout, FPS counter, Speed readout, Overlay opacity |
+| Arcade monitor | CRT output and CRT screen (a 15 kHz monitor at the board's own rate) |
+| Sound | Sound filter |
+| Online | Ping, Input delay, Network stats, Hide names, Set format (first to 3, 5 or 10), Hide win streak |
+| Video | Video size, Replay length |
+| Model viewer | Character, Background, Size, Animation, Play all, Speed, Repeat after, Panel, Export size, SVG pictures too |
+| Scene export | Clip length |
+
+Online play: [ONLINE.md](ONLINE.md).
+
+## Secret characters
+
+One switch on the launcher's page for every game (and on each game's Game page): the characters a game hides behind a
+code at its select screen, or keeps for its home console version, are there to choose from the start, let in by the
+game's own code. Off again, they go back to hidden. Online, the host's choice is the match's.
+
+| Game | Who |
+| --- | --- |
+| The King of Fighters '95 | Saisyu Kusanagi, Omega Rugal |
+| The King of Fighters '96 | Chizuru Kagura, Goenitz |
+| The King of Fighters '97 | Orochi Iori, Orochi Leona, Orochi Yashiro, Orochi Shermie, Orochi Chris |
+| The King of Fighters '98 | Omega Rugal: hold Start while choosing Rugal |
+| The King of Fighters '99 | Kyo Kusanagi, Iori Yagami |
+| The King of Fighters 2000 | Kula Diamond: below the question mark |
+| The King of Fighters 2002 | Rugal: behind the timer (no picture), down from the third face of the third row |
+| SNK vs. Capcom: SVC Chaos | Geese, Mars People, Goenitz, Athena, Orochi Iori, Serious Mr. Karate, Zero, Demitri, Dan, Red Arremer, Violent Ken, Shin Akuma: in the empty middle (no pictures), inward from either side's faces |
+| Fatal Fury Special | Ryo Sakazaki: the last face of the second row |
+| Garou: Mark of the Wolves | Grant, Kain R. Heinlein: past either end of the row |
+
+## Video recording
+
+- **Record video** (the in-game menu's Capture tab, or Alt+F12; again to stop): what you play and hear, saved as an MP4
+  (H.264 and AAC) in `videos/` beside your saves. The picture is as it is shown, the training mode's readouts and all,
+  each of the board's pixels a sharp block at 3 times the board's lines (Video size: 2 or 4 times, or 1080 lines). The
+  video's time is the game's: stopped or in the menu nothing is recorded, and slowed or sped up it plays at the game's
+  own speed.
+- **Save replay** (Alt+Shift+F12): the last 30 seconds of play (Replay length: 10 or 60, or off) saved as a video after
+  they happen, with no recording started. The last seconds are kept all the while; the video is made beside the game
+  in a few seconds while you play on. Not online.
+- **Export** a kept match from the launcher's **Tools** tab: the match made into an MP4 of the game alone, with none of
+  the replay viewer's bar or readouts in it.
+
+## Model viewer
+
+**Alternative modes, Model viewer** (the fighting games): one character by itself, on any stage or on white, black, grey or
+green, from a quarter of its own size to 25 times. Everything is on a panel beside the character, worked with player 1's
+controls:
+
+| Control | What it does |
+| --- | --- |
+| Up, Down | Choose a row: Character, Background, Size, Animation, Frame, Play all, Speed, Repeat after, Save picture, Save animation |
+| Left, Right | Change it (hold to go faster); on Frame, stop and step a frame |
+| A | Pause and play; on a Save row, save |
+| B held, and the stick | Move the view |
+| C | Put the view and the character back in the middle |
+| D | Put the panel away; the stick then goes through the animations and the sizes |
+| Start | Play as the character, and back |
+
+A choice that is not as it is to begin with has its value in yellow. The bar under the rows is the animation's frames, each as wide as the time it is shown for.
+
+**Save picture** saves the character as shown, on a see-through background, as a PNG. **Save animation** makes a folder of
+the animation: each frame as a PNG, a sheet of them all, a looping animated PNG and GIF with the game's own timing (at the
+viewer's Speed), and `animation.json` (each frame's time in sixtieths of a second, and where the character stands). They go
+in `exports/` beside your saves. The menu's **Export** page has their size (1x to 16x), SVG copies, and Show pictures folder.
+
+## Network stats
+
+In an online match, **Network stats** (the Online page) puts small text at the top right, as Fightcade has it: the ping
+and its jitter (how much the time there and back varies), each player's input delay, and the last second's rollbacks
+(how many, and the most frames one went back). Off unless chosen.
+
+## Everything else
+
+The smaller things the README leaves out:
+
+- **Start up card** (the launcher's Settings): for a computer that does nothing but play. The launcher opens when you
+  sign in, full screen, straight into a game you choose, and the in-game menu's System tab can restart or shut the
+  computer down, so a pad or a stick is all it needs. Each game also starts by itself from a command or a frontend:
+  [CABINET.md](CABINET.md).
+- **Portable mode**: a `portable.txt` beside the launcher keeps every setting, save and replay in a `user` folder
+  beside it, for a copy on a drive you carry.
+- **Updates**: the launcher says when a newer release is out and updates itself.
+- **CRT output on Windows** makes the CRT's mode as the game starts, with Switchres (as GroovyMAME does): CRT Emudriver
+  is all it needs, no modes to install. **CRT picture** (the Arcade monitor page, Windows) moves and sizes the picture on
+  the CRT with a test grid.
+- **Full screen as**: real full screen, or a borderless window over the whole screen.
+- **Readouts**: the input lag readout (how many frames a press takes to show, and the port's own time), an FPS
+  counter, and the speed readout (the game's own slowdown, and how long this machine takes a frame).
+- **Side art**: the game's cover each side of the picture on a wide screen (or split across both, or two covers), as the
+  launcher downloaded it or your own, or a blur of the game.
+- **Covers or title screens** on the launcher's grid (Filter & Sort > Pictures), and **Title screens** in its Tools tab,
+  made from your own ROM sets.
+- **Replay slots** (the Capture tab): your own play recorded by hand and played back exactly, from now or from power-on,
+  in up to 99 slots, beside the matches that are kept by themselves.
+- **Screenshots** with F12, into `screenshots/` beside your saves.
+- **Scores and settings** are kept as the board keeps them: an MVS's battery RAM (`eeprom.bin`: the BIOS's settings, the
+  games' high scores) and, with System mode on AES, the console's memory card (`memcard.bin`, 2 KB, one for each game).
+- **Set up buttons** (the Game page): a picture of an AES control panel lights each button in turn; press the one you
+  want for it on your own stick, whatever it is labelled. Online it is in the match's menu too.
+- **Autofire** per button and **Rapid shot** (the Controls page).
+- **Screen**: the picture turned for a monitor on its side, and the menu and readouts turned with it (Menu orientation).
+- **Processor between frames**: the processor kept busy between frames (Full) for the most speed, busy only just
+  before each frame (Light) to give back battery life on a Steam Deck, or left to rest (Off).
+- **Countdown after the menu**: up to 5 seconds, counted down over the picture, to get your hands back on the stick
+  before play resumes.
+- **Countdown after rewind** (Training page): Off, 1, 3 or 5 seconds, counted down over the rewound picture after you let
+  go of rewind, before play goes on from there.
+- **Add to Steam** on Linux (the Steam Deck and Steam Machine): a game's launcher page puts it in Steam's library.

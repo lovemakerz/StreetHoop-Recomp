@@ -1,0 +1,4 @@
+Placez ici vos propres fichiers, obtenus légalement :
+  strhoop.zip   (set MAME « strhoop » : Street Hoop / Street Slam / Dunk Dream)
+  neogeo.zip    (BIOS Neo Geo MVS/AES, contenant sp-s2.sp1, sfix.sfix, sm1.sm1 et 000-lo.lo)
+Aucune ROM ni aucun BIOS n'est fourni avec Street Hoops Recomp.

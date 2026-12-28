@@ -1,0 +1,14 @@
+RetroArch slang-shaders — avis d'origine / source notice
+=========================================================
+Source : https://github.com/libretro/slang-shaders
+Commit repris par Neogecomp : 2b0530bac0e8083d9d643c194929dc0a6b69bd35
+Archive SHA-256 : 97427ee7a2b61257f2419314684ae5694ae68b645bae34d820c05254bb14551c
+
+Les fichiers de shaders fournis dans shaders/ proviennent de ce dépôt (15 presets et
+leurs passes/includes/LUT, 109 fichiers). Le dépôt amont ne comporte pas de fichier
+LICENSE global ; les licences sont indiquées par fichier ou par dossier (GPL-2.0/3.0,
+MIT, domaine public selon le shader). Voir les en-têtes des fichiers .slang/.slangp
+et le dépôt amont pour le détail.
+
+Street Hoops Recomp redistribue ces fichiers sans modification, avec librashader
+(voir librashader-LICENSE.md et librashader-LICENSE-GPL.md dans ce dossier).

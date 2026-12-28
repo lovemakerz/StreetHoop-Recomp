@@ -1,0 +1,2 @@
+8a59c9ac19e6695e08449797657e42ed49f7ec6337cdcc73128e82d3f0d0c378  StreetHoopsRecomp-linux-x64.zip
+34ea04adbb64465c238e2689e9f7bb42dcca77508c4636fa8e483f4e25eb2ffb  StreetHoopsRecomp-windows-x64.zip

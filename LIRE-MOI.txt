@@ -1,0 +1,50 @@
+STREET HOOPS RECOMP v0.2.3 — Linux x86-64
+==========================================
+Recompiled by LoVeMaKeRz
+
+1. Placez vos propres fichiers (non fournis) dans le dossier « roms » :
+     - strhoop.zip  (set MAME strhoop : Street Hoop / Street Slam / Dunk Dream)
+     - neogeo.zip   (BIOS Neo Geo MVS/AES contenant sp-s2.sp1, sfix.sfix, sm1.sm1, 000-lo.lo)
+2. Lancez « StreetHoopsRecomp » (ou « LANCER.sh »).
+   Le jeu démarre directement en plein écran, avec le profil « Dev preference ».
+3. Échap (clavier) ou Start + Select (manette) ouvre le menu en jeu :
+   - Affichage > Préréglage graphique : Dev preference (défaut), 4:3 Original Style,
+     Personnalisé.
+     Dev preference : terrain large 16:9 en pixels nets, sans shader (406 x 224 natif).
+     La Résolution interne x2/x3/x4 et les préréglages HD ont été retirés en v0.2.3.
+   - Affichage > Shader : Désactivé, CRT Geom, CRT Lottes, CRT Royale, CRT Guest,
+     CRT Light, CRT Newpixie, Scanlines, xBRZ, ScaleFX, CRT Guest Advanced,
+     CRT Guest Advanced HD, CRT EasyMode, Your own.
+   - Affichage > Mise à l'échelle : Pixels entiers, Remplir la fenêtre, 1x à 8x.
+   - Manettes, volume, VSync, sauvegardes, rediffusions, etc.
+4. Options utiles :
+     --windowed              démarrer en fenêtre (sinon plein écran)
+     --roms DOSSIER          dossier des ROMs (sinon « roms » à côté de l'exécutable)
+     --settings FICHIER      fichier de réglages (sinon « settings.ini » à côté)
+     --saves DOSSIER         dossier des sauvegardes (sinon « saves » à côté)
+   Variables : RECOMP_LANGUAGE=fr ou en pour forcer la langue.
+
+Nouveautés v0.2.3 : profil « Dev preference » par défaut au premier lancement,
+Résolution interne x2/x3/x4 et préréglages HD retirés, migration automatique des
+anciens settings.ini, et build Windows x64 fournie séparément.
+Le dossier « saves » et le fichier « settings.ini » sont créés à côté de l'exécutable.
+Aucune ROM ni aucun BIOS n'est inclus. Voir LICENSES/, DOCS/ et le README du projet pour
+les licences et crédits (Neogecomp GPL-3.0, librashader, RetroArch slang-shaders, SDL3, ymfm).
+
+ENGLISH
+-------
+Put your own legally obtained strhoop.zip and neogeo.zip in the roms/ folder, then run
+StreetHoopsRecomp (or LANCER.sh). The game starts directly in fullscreen with the
+"Dev preference" profile.
+Esc or Start + Select opens the in-game menu:
+  - Display > Graphic preset: Dev preference (default), 4:3 Original Style, Custom.
+    Dev preference: crisp 16:9 wide court, no shader (native 406 x 224).
+    The x2/x3/x4 internal resolution and HD presets were removed in v0.2.3.
+  - Display > Shader: Off, CRT Geom, CRT Lottes, CRT Royale, CRT Guest, CRT Light,
+    CRT Newpixie, Scanlines, xBRZ, ScaleFX, CRT Guest Advanced, CRT Guest Advanced HD,
+    CRT EasyMode, Your own.
+  - Display > Scaling: Whole pixels, Fill the window, 1x..8x; Controls, Sound, VSync, saves...
+Options: --windowed, --roms DIR, --settings FILE, --saves DIR. Language: RECOMP_LANGUAGE=fr|en.
+v0.2.3: "Dev preference" is the default profile on first launch; internal resolution and
+HD presets removed; old settings.ini files are migrated automatically.
+No ROMs or BIOS are included. Sources: GPL-3.0 (see LICENSES/ and DOCS/).
