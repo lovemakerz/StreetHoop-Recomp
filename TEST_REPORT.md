@@ -1,6 +1,7 @@
 # Rapport de tests — Street Hoops Recomp v0.2.4
 
-Date : 2026-12-29. Les tests v0.2.3 restent valables (hash d'état identique) ; les tests v0.2.4 sont ajoutés ci-dessous. Machine : CachyOS Linux x86-64, Ryzen 7 9800X3D, 64 Go, RTX 3090 24 Go (pilote NVIDIA 620.85.02),
+Date : 2026-12-29. Les tests v0.2.3 restent valables (hash d'état identique) ; les tests v0.2.4 sont ajoutés
+ci-dessous. Machine : CachyOS Linux x86-64, Ryzen 7 9800X3D, 64 Go, RTX 3090 24 Go (pilote NVIDIA 620.85.02),
 KDE Wayland. Les tests headless utilisent `neogecomp-headless` construit avec la même base que `StreetHoopsRecomp` ;
 les tests graphiques utilisent `StreetHoopsRecomp` (SDL3 GPU/Vulkan et librashader/OpenGL).
 
