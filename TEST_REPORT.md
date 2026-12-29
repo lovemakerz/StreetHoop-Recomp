@@ -1,6 +1,6 @@
-# Rapport de tests — Street Hoops Recomp v0.2.3
+# Rapport de tests — Street Hoops Recomp v0.2.4
 
-Date : 2026-12-24. Machine : CachyOS Linux x86-64, Ryzen 7 9800X3D, 64 Go, RTX 3090 24 Go (pilote NVIDIA 620.85.02),
+Date : 2026-12-29. Les tests v0.2.3 restent valables (hash d'état identique) ; les tests v0.2.4 sont ajoutés ci-dessous. Machine : CachyOS Linux x86-64, Ryzen 7 9800X3D, 64 Go, RTX 3090 24 Go (pilote NVIDIA 620.85.02),
 KDE Wayland. Les tests headless utilisent `neogecomp-headless` construit avec la même base que `StreetHoopsRecomp` ;
 les tests graphiques utilisent `StreetHoopsRecomp` (SDL3 GPU/Vulkan et librashader/OpenGL).
 
@@ -66,6 +66,25 @@ capture de chaque image (406×224 en match, 320×224 hors match) dans `/tmp/open
 | GUI Windows sous Wine 11.23 (Vulkan) | `gpu: vulkan, NVIDIA GeForce RTX 3090` ; état chargé, capture 1200×675 ; menu FR onglet Affichage : Dev preference par défaut, pas de Résolution interne |
 | Shaders OpenGL Windows sous Wine | Non testable dans cet environnement : SDL renvoie « No matching GL pixel format available » sous Wine/X11 ; `librashader.dll` et ses DLL sont fournis, non validés sur Windows natif |
 | Portable Windows extrait du ZIP final (Wine 11.23, sans `settings.ini`, ROMs utilisateur copiées dans `roms/`) | `StreetHoopsRecomp.exe --windowed --window-size 1280x720 --mute --frames 5 --menu 2:n:...` : `gpu: vulkan, NVIDIA GeForce RTX 3090`, `settings.ini` créé avec `graphics_preset_id=dev-preference` et les valeurs du profil, `saves/` créé, menu FR capturé (Dev preference par défaut, pas de Résolution interne) ; aucune ROM/BIOS dans le ZIP |
+
+### 2quinquies. Correctif super shoot 3 points enflammé — grand score 16:9 stable (v0.2.4)
+
+Signalement utilisateur : « super shoot en tir à 3 point, quand c'est la version qui enflamme le panier, le score
+affiché bug et clignotte ». Cause : quand le VBlank déborde (images 13188, 13191, 13196 sur l'événement de
+référence) ou que l'upload/relocalisation des sprites arrive après la ligne 15, les colonnes fixes (grand score,
+`3 POINT`) restent affichées avec un `sceneOffset` remis à 0 par `ClearWide` ; elles sautaient de 43 px ou se
+décalaient sur les premières lignes.
+
+| Test | Résultat |
+|---|---|
+| Événement de référence (super shoot 3 pts enflammé, images 13170..13210, 16:9 vs 4:3) | Images 13192 et 13197 : grand score recentré ; masque vert du score à x=169..231 (image 13192) et x=135..269 (13197) en 16:9, soit exactement +43 px par rapport au 4:3 (x=126..188 et x=92..226) ; ancien rendu v0.2.3 : x=126..188 et x=92..226 (saut de 43 px). Images 13191 (ligne 0) et 13203 (lignes 19..23) : premières lignes avant relocalisation tardive corrigées (29 et 144 pixels). |
+| Autres événements 3 points (22210..22295, 14595..14680) | Overlays recentrés sur les images où la relocalisation est tardive ou sautée : ex. image 22220, grand score à x=120..170 en 16:9 (4:3 + 43) au lieu de x=163..213 (décalé de +43 en v0.2.3) ; image 14612 recentrée (06-10 / 3 POINT). |
+| 4:3 inchangé | Images 13170..13210 en `widescreen=0` : identiques octet pour octet à la v0.2.3 (0 différence). |
+| RAM / timing | RAM identique à la v0.2.3 sur les images 13185..13205 (0 octet d'écart). Run complet 23 120 images auto 1 `full_gauge=1`, 16:9 : hash d'état (`--hash-log`, RAM + registres/PC/cycles 68000 + VRAM + palette + Z80 + sauvegarde) identique ligne pour ligne v0.2.3/v0.2.4 (23 120/23 120) ; logs identiques : 76 107 instructions interprétées, 0 reset watchdog, 426 late frames, Z80 631 461 cycles interprétés / 1 561 908 328 traduits. |
+| Comportement d'origine conservé | Le passage des chiffres du grand score de l'ancien score au nouveau pendant l'animation (image 13199) est identique en 4:3 et 16:9 : il n'est pas modifié par le correctif (aucune RAM/logique de jeu touchée). |
+| Build Windows x64 (Wine 11.23) | Headless Windows v0.2.4 : 23 120 hashs d'état identiques au Linux v0.2.4 sur le run complet (38,60 s ; 13206 images en 21,61 s) ; images 13185, 13190, 13191, 13192, 13196, 13197, 13198, 13202, 13203, 13205 identiques au pixel (0 différence). GUI Windows extraite du ZIP final : Vulkan (RTX 3090), `settings.ini` créé en `dev-preference`, `saves/` créé, capture du menu FR. |
+| GUI Linux v0.2.4 | `StreetHoopsRecomp` démarre en Vulkan (RTX 3090, pilote 620.85.02), `settings.ini` créé en `dev-preference` + valeurs du profil, capture du menu FR onglet Affichage (Dev preference / 4:3 Original Style / Personnalisé, pas de Résolution interne). |
+| Script Windows | `BUILD-WINDOWS.sh` : arguments CMake des dépendances locales passés un par un et cités (chemins avec espaces) ; compilation Windows v0.2.4 OK. |
 
 ## 3. Correctif 16:9 — scène, caméra, HUD, marges
 
@@ -133,7 +152,7 @@ Non testé : captures 1440p/4K, audio haut-parleurs, 2 joueurs en simultané, Xb
 | Test | Résultat |
 |---|---|
 | Cross-compilation | llvm-mingw 20261104 (UCRT), CMake/Ninja, SDL3 3.4.16 MinGW, zlib 1.3.1, librashader 0.12.1 (Rust 1.100.1, cible `x86_64-pc-windows-gnullvm`, lien statique) ; build headless et GUI sans erreur |
-| Validation croisée headless | Voir section 2quater : image et RAM identiques au binaire Linux à l'image 3000 |
-| Validation GUI sous Wine | Lancement Vulkan, état chargé, capture 1200×675, menu français Dev preference ; aucune erreur de lancement |
+| Validation croisée headless | Voir sections 2quater et 2quinquies : image et RAM identiques au binaire Linux à l'image 3000 (v0.2.3), 23 120 hashs d'état identiques (run complet) et images clés identiques au pixel (v0.2.4) |
+| Validation GUI sous Wine | Lancement Vulkan, état chargé, capture 1200×675, menu français Dev preference (v0.2.3) ; ZIP final v0.2.4 extrait : Vulkan, `settings.ini` en `dev-preference`, menu FR capturé ; aucune erreur de lancement |
 | Archive ZIP | Vérifiée sans ROM/BIOS/settings/saves/picture ; extraction et lancement portable Linux et Wine OK (Windows 135 entrées, Linux 129 entrées) |
 | Limites | Pas de test sur Windows natif ; shaders OpenGL non testés sous Wine ; bibliothèques `libc++.dll`/`libunwind.dll` fournies pour `librashader.dll` (le jeu lui-même n'importe que SDL3.dll et les DLL système) |

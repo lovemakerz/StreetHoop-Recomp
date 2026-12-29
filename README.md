@@ -4,7 +4,7 @@
 
 **Native PC recompilation of *Street Hoop / Street Slam / Dunk Dream* (Data East, Neo Geo MVS, 1994)**
 
-![Version](https://img.shields.io/badge/version-v0.2.3-blue)
+![Version](https://img.shields.io/badge/version-v0.2.4-blue)
 ![Platforms](https://img.shields.io/badge/platforms-Linux%20x86--64%20%7C%20Windows%20x64-lightgrey)
 ![License](https://img.shields.io/badge/license-GPL--3.0--only-green)
 ![Recomp by LoVeMaKeRz](https://img.shields.io/badge/Recomp%20by-LoVeMaKeRz-e11d48)
@@ -30,8 +30,8 @@
 
 | Platform | Build | Launch |
 |---|---|---|
-| **Linux x86-64** | [⬇ StreetHoopsRecomp-linux-x64.zip](https://github.com/lovemakerz/StreetHoop-Recomp/releases/download/v0.2.3/StreetHoopsRecomp-linux-x64.zip) | `./LANCER.sh` or `./StreetHoopsRecomp` |
-| **Windows x64** | [⬇ StreetHoopsRecomp-windows-x64.zip](https://github.com/lovemakerz/StreetHoop-Recomp/releases/download/v0.2.3/StreetHoopsRecomp-windows-x64.zip) | `StreetHoopsRecomp.exe` or `LANCER.bat` |
+| **Linux x86-64** | [⬇ StreetHoopsRecomp-linux-x64.zip](https://github.com/lovemakerz/StreetHoop-Recomp/releases/download/v0.2.4/StreetHoopsRecomp-linux-x64.zip) | `./LANCER.sh` or `./StreetHoopsRecomp` |
+| **Windows x64** | [⬇ StreetHoopsRecomp-windows-x64.zip](https://github.com/lovemakerz/StreetHoop-Recomp/releases/download/v0.2.4/StreetHoopsRecomp-windows-x64.zip) | `StreetHoopsRecomp.exe` or `LANCER.bat` |
 
 - All releases: [GitHub Releases](https://github.com/lovemakerz/StreetHoop-Recomp/releases)
 - Checksums: [`SHA256SUMS.txt`](SHA256SUMS.txt)
@@ -47,13 +47,13 @@
 
 This project is unofficial and not affiliated with or endorsed by Data East or SNK. **Recomp by LoVeMaKeRz**, developed with AI assistance.
 
-### Features (v0.2.3)
+### Features (v0.2.4)
 
 - **True 16:9 widescreen**: the original 64-column (1024 px) court panorama is used with a wider 406×224 view, camera bounds, margin sprites, centred overlays and HUD anchored to the corners/centre. Menus and non-match screens stay in 4:3, centred.
 - **“Dev preference” profile by default on first launch**: native ×1 resolution (406×224), crisp whole pixels, shader Off, VSync On. Other profiles: **4:3 Original Style** and **Custom**.
 - **No internal HD upscaling / HD presets**: the former ×2/×3/×4 internal resolution and 16:9/4:3 HD presets were removed in v0.2.3. The game renders at its native resolution.
 - **CRT and retro shaders** through librashader: CRT Guest Advanced, CRT Guest Advanced HD, CRT Lottes, CRT EasyMode, CRT Royale, CRT Geom, Scanlines, xBRZ, ScaleFX, custom presets; shader can be disabled.
-- **Clean 16:9 overlays and HUD**: team names at the corners, centred score and timer, full SUPER SHOT gauges with animated flames at the corners, LEVEL/CREDIT line centred, big score and `3 POINT` banners without stale-tile stripes.
+- **Clean 16:9 overlays and HUD**: team names at the corners, centred score and timer, full SUPER SHOT gauges with animated flames at the corners, LEVEL/CREDIT line centred, big score and `3 POINT` banners without stale-tile stripes. **v0.2.4**: screen-fixed overlays stay centred when the busy VBlank skips or delays the sprite upload/relocation (flaming 3-point super shots no longer make the big score jump or flicker).
 - **White-flash fixes**: pass receptions no longer show white strips on the sides; super dunk / super shot white flashes cover the whole 16:9 picture; court-entry dissolve spans the full width.
 - **Exact emulation timing**: widescreen presentation keeps game RAM identical to 4:3 (verified on 23,120 auto frames at 0-byte difference, including super shots/dunks).
 - **French/English interface**, automatic language detection, startup hint and “Recompiled by LoVeMaKeRz” credit.
@@ -102,7 +102,7 @@ See [`BUILD-LINUX.sh`](BUILD-LINUX.sh), [`BUILD-WINDOWS.sh`](BUILD-WINDOWS.sh), 
 
 ### Notes and limitations
 
-- Windows build is cross-compiled with llvm-mingw/UCRT and has been validated under **Wine 11.23** (the Windows headless runner matches the Linux build pixel-for-pixel and RAM byte-for-byte); it has not yet been run on a native Windows machine. OpenGL shaders could not be tested under Wine.
+- Windows build is cross-compiled with llvm-mingw/UCRT and has been validated under **Wine 11.23** (the Windows headless runner matches the Linux build pixel-for-pixel and RAM byte-for-byte; v0.2.4: full 23,120 state hashes identical and key frames pixel-identical); it has not yet been run on a native Windows machine. OpenGL shaders could not be tested under Wine.
 - CRT shaders are optional; `Dev preference` uses Shader Off. CRT Guest Advanced HD remains selectable as a shader, without any internal resolution upscale.
 - Audio is emulated with ymfm and has not been compared sample-for-sample against MAME. Manual long play sessions, physical controllers and 1440p/4K displays were not all tested.
 
@@ -126,13 +126,13 @@ See [`BUILD-LINUX.sh`](BUILD-LINUX.sh), [`BUILD-WINDOWS.sh`](BUILD-WINDOWS.sh), 
 
 Projet non officiel, non affilié à Data East ni à SNK. **Recomp by LoVeMaKeRz**, réalisé avec l’aide de l’IA.
 
-### Fonctionnalités (v0.2.3)
+### Fonctionnalités (v0.2.4)
 
 - **Vrai 16:9** : le panorama d’origine de 64 colonnes (1024 px) est utilisé avec une vue large 406×224, des bornes de caméra, les sprites des marges, les overlays centrés et le HUD ancré aux coins/centre. Menus et écrans hors match restent en 4:3 centré.
 - **Profil « Dev preference » par défaut au premier lancement** : résolution native ×1 (406×224), pixels nets, shader Désactivé, VSync activé. Autres profils : **4:3 Original Style** et **Personnalisé**.
 - **Plus de résolution interne HD ni de préréglages HD** : la résolution interne ×2/×3/×4 et les préréglages 16:9/4:3 HD ont été retirés en v0.2.3. Le jeu reste en résolution native.
 - **Shaders CRT et rétro** via librashader : CRT Guest Advanced, CRT Guest Advanced HD, CRT Lottes, CRT EasyMode, CRT Royale, CRT Geom, Scanlines, xBRZ, ScaleFX, préréglages personnalisés ; shader désactivable.
-- **HUD et overlays 16:9 propres** : noms d’équipes aux coins, score et chrono centrés, jauges SUPER SHOT complètes avec flammes animées aux coins, ligne LEVEL/CREDIT centrée, grand score et bandeau `3 POINT` sans rayures résiduelles.
+- **HUD et overlays 16:9 propres** : noms d’équipes aux coins, score et chrono centrés, jauges SUPER SHOT complètes avec flammes animées aux coins, ligne LEVEL/CREDIT centrée, grand score et bandeau `3 POINT` sans rayures résiduelles. **v0.2.4** : les overlays fixes restent centrés lorsque le VBlank surchargé saute ou retarde l’upload/relocalisation des sprites (les super shoots à 3 points enflammés ne font plus sauter ni clignoter le grand score).
 - **Corrections des flashes blancs** : plus de bandes blanches sur les côtés lors des réceptions de passe ; les flashes des super dunks / super tirs couvrent toute l’image 16:9 ; le dissolve d’entrée de terrain s’étend sur toute la largeur.
 - **Timing d’émulation exact** : la présentation 16:9 conserve une RAM de jeu identique au 4:3 (vérifié sur 23 120 images auto, 0 octet d’écart, y compris avec les super shots/dunks).
 - **Interface français/anglais**, détection automatique de la langue, message de lancement et mention « Recompiled by LoVeMaKeRz ».
@@ -181,7 +181,7 @@ Voir [`BUILD-LINUX.sh`](BUILD-LINUX.sh), [`BUILD-WINDOWS.sh`](BUILD-WINDOWS.sh),
 
 ### Remarques et limites
 
-- La build Windows est cross-compilée avec llvm-mingw/UCRT et validée sous **Wine 11.23** (le runner headless Windows est identique image pour image et RAM pour RAM à la build Linux) ; elle n’a pas encore été lancée sur une machine Windows native. Les shaders OpenGL n’ont pas pu être testés sous Wine.
+- La build Windows est cross-compilée avec llvm-mingw/UCRT et validée sous **Wine 11.23** (le runner headless Windows est identique image pour image et RAM pour RAM à la build Linux ; v0.2.4 : 23 120 hashs d’état identiques sur le run complet et images clés identiques au pixel) ; elle n’a pas encore été lancée sur une machine Windows native. Les shaders OpenGL n’ont pas pu être testés sous Wine.
 - Les shaders CRT sont optionnels ; `Dev preference` utilise Shader Désactivé. CRT Guest Advanced HD reste sélectionnable comme shader, sans suréchantillonnage interne.
 - L’audio est émulé via ymfm et n’a pas été comparé échantillon par échantillon avec MAME. Les longues sessions manuelles, les manettes physiques et les écrans 1440p/4K n’ont pas tous été testés.
 

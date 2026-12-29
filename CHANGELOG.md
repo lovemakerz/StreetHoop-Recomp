@@ -1,5 +1,44 @@
 # Journal des modifications
 
+## v0.2.4 — 2026-12-29 — Grand score des super shoots à 3 points : plus de saut ni de clignotement en 16:9
+
+### Symptôme
+- Pendant un super shoot à 3 points avec panier enflammé (grand score + bandeau `3 POINT`), le grand score
+  affiché en 16:9 sautait latéralement de 43 px pendant une ou plusieurs images et semblait clignoter/buguer.
+  Visible surtout dans cette séquence, où les flammes, le grand score et `3 POINT` surchargent le VBlank du jeu.
+
+### Cause
+- Le jeu construit et téléverse ses colonnes de sprites pendant la trame. Quand le VBlank déborde (images
+  13188, 13191 et 13196 sur l'événement de référence) ou que l'upload/relocalisation arrive après la ligne 15,
+  `WideRelocateSprites` ne s'exécute pas (ou pas encore). Or `ClearWide` remettait `sceneOffset` à 0 à chaque
+  trame : les colonnes fixes déjà présentes en VRAM (grand score, `3 POINT`) perdaient leur décalage `-shift`,
+  d'où un saut de 43 px (ou un décalage sur les premières lignes) tant que la relocalisation n'avait pas tourné.
+- En 4:3 aucun `sceneOffset` n'est appliqué : le défaut est propre au 16:9.
+
+### Correctif
+- `games/strhoop/src/game.cpp` : mémorise les `sceneOffset` de la dernière relocalisation réussie
+  (`RememberOffsets`) et les restaure dans `WideScenery` quand la relocalisation n'a pas encore tourné (ou pas
+  du tout) sur la trame, tant que les colonnes affichées sont celles de la trame précédente (suite consécutive
+  de trames larges). Dès que la relocalisation tourne, elle réécrit les offsets courants ; hors match, après un
+  chargement ou un changement de mode, l'état est invalidé.
+- Aucun changement de RAM, de VRAM, de cycles 68000/Z80 ni de logique de jeu ; le 4:3 reste identique.
+
+### Validation
+- Événement de référence (images 13170..13210) : images 13192 et 13197 recentrées (grand score mesuré à
+  x=169..231 et x=135..269 en 16:9, soit exactement +43 px par rapport au 4:3 x=126..188 et x=92..226 ; plus de
+  saut) ; images 13191 et 13203 corrigées aussi (premières lignes avant relocalisation tardive) ; 4:3 identique
+  octet pour octet ; RAM identique (0 octet sur 21 images).
+- Autres événements 3 points (22210..22295, 14595..14680) : overlays recentrés sur les images où
+  l'upload/relocalisation est tardif ou sauté.
+- Run complet 23 120 images auto 1 `full_gauge=1` en 16:9 : hash d'état (RAM, CPU, VRAM, palette, Z80) identique
+  ligne pour ligne à la v0.2.3 (23 120/23 120) ; logs identiques (76 107 instructions interprétées, 0 reset
+  watchdog, 426 late frames, Z80 631 461 cycles interprétés / 1 561 908 328 traduits).
+- Windows x64 : headless sous Wine 11.23 identique au Linux v0.2.4 (23 120 hashs d'état identiques sur le run
+  complet, 38,6 s ; images 13185..13205 dont 13191/13192/13197/13203 identiques au pixel) ; GUI Linux vérifiée
+  (Vulkan, menu FR) et GUI Windows sous Wine aussi.
+- `BUILD-WINDOWS.sh` : arguments CMake des dépendances locales correctement cités, pour fonctionner aussi
+  lorsque le chemin du projet contient des espaces.
+
 ## v0.2.3 — 2026-12-24 — Profils simplifiés (Dev preference par défaut) et build Windows x64
 
 ### Préréglages graphiques simplifiés

@@ -1,4 +1,4 @@
-STREET HOOPS RECOMP v0.2.3 — Linux x86-64
+STREET HOOPS RECOMP v0.2.4 — Linux x86-64
 ==========================================
 Recompiled by LoVeMaKeRz
 
@@ -24,9 +24,11 @@ Recompiled by LoVeMaKeRz
      --saves DOSSIER         dossier des sauvegardes (sinon « saves » à côté)
    Variables : RECOMP_LANGUAGE=fr ou en pour forcer la langue.
 
-Nouveautés v0.2.3 : profil « Dev preference » par défaut au premier lancement,
-Résolution interne x2/x3/x4 et préréglages HD retirés, migration automatique des
-anciens settings.ini, et build Windows x64 fournie séparément.
+Nouveautés v0.2.4 : grand score et bandeau « 3 POINT » stabilisés en 16:9 pendant les
+super shoots à 3 points enflammés (plus de saut ni de clignotement).
+v0.2.3 : profil « Dev preference » par défaut au premier lancement, Résolution interne
+x2/x3/x4 et préréglages HD retirés, migration automatique des anciens settings.ini,
+et build Windows x64 fournie séparément.
 Le dossier « saves » et le fichier « settings.ini » sont créés à côté de l'exécutable.
 Aucune ROM ni aucun BIOS n'est inclus. Voir LICENSES/, DOCS/ et le README du projet pour
 les licences et crédits (Neogecomp GPL-3.0, librashader, RetroArch slang-shaders, SDL3, ymfm).
@@ -45,6 +47,8 @@ Esc or Start + Select opens the in-game menu:
     CRT EasyMode, Your own.
   - Display > Scaling: Whole pixels, Fill the window, 1x..8x; Controls, Sound, VSync, saves...
 Options: --windowed, --roms DIR, --settings FILE, --saves DIR. Language: RECOMP_LANGUAGE=fr|en.
+v0.2.4: big score and "3 POINT" banner stabilised in 16:9 during flaming 3-point super
+shots (no more jump or flicker).
 v0.2.3: "Dev preference" is the default profile on first launch; internal resolution and
 HD presets removed; old settings.ini files are migrated automatically.
 No ROMs or BIOS are included. Sources: GPL-3.0 (see LICENSES/ and DOCS/).

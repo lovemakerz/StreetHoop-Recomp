@@ -218,14 +218,33 @@ namespace {
         return InMatch(b);
     }
 
+    // (the scene offsets of the columns the wide picture last showed: the game's busy VBlank can overrun a frame
+    // and skip the board's upload/relocation, so the previous columns are shown again; WideScenery puts their
+    // offsets back on such a frame, so the screen-fixed columns (big score / 3 POINT) stay where they belong)
+    thread_local int g_lastOffsets[381] = {};
+    thread_local uint64_t g_lastRelocFrame = ~0ull;
+    thread_local uint64_t g_lastWideFrame = ~0ull;
+    thread_local bool g_offsetsValid = false;
+
     bool WideScenery(Board &b) {
         // (called for the frame whose wide picture the board allocated before its CPU ran: the game may change its
         // mode during the frame, e.g. from a half played to the half-over screen, and that frame's picture is still
         // the match's one)
         if (!sports::WideOn(b)) {
+            g_offsetsValid = false;
+            g_lastWideFrame = ~0ull;
             return false;
         }
         auto &video = b.video;
+        const bool consecutive = g_lastWideFrame != ~0ull && g_lastWideFrame + 1 == b.frame;
+        if (!consecutive) {
+            g_offsetsValid = false; // (first wide frame, or after a load / mode change: no columns of the last frame)
+        } else if (g_offsetsValid && g_lastRelocFrame != b.frame) {
+            // (the board's upload/relocation has not run yet this frame, or not at all: the columns shown are the
+            // previous ones, whose offsets must be put back after ClearWide reset them)
+            std::copy_n(g_lastOffsets, 381, video.sceneOffset);
+        }
+        g_lastWideFrame = b.frame;
         const auto &v = video.s.vram;
         // The picture shown this frame is the one the board's sprites and chain were built for in the previous
         // vblank, while the camera work RAM may already have moved on (up to 8 pixels on a fast pass). Take the
@@ -446,6 +465,12 @@ namespace {
         return false;
     }
 
+    void RememberOffsets(Board &b) {
+        std::copy_n(b.video.sceneOffset, 381, g_lastOffsets);
+        g_lastRelocFrame = b.frame;
+        g_offsetsValid = true;
+    }
+
     // After the board's own upload: put the original columns and the extra ones together in builder order, in the
     // dynamic sprite slots 129 up, then clear the heights of the slots left unused.
     bool WideRelocateSprites(M68K &c) {
@@ -454,6 +479,7 @@ namespace {
         const int countNow = static_cast<int16_t>(Word(b, 0x109B5C));
         const int originalCount = countNow >= 0 ? countNow + 1 : 0;
         if (!sports::WideOn(b)) {
+            g_offsetsValid = false;
             // (leaving the wide picture: clear the extra slots of the last wide frame, the game has just uploaded
             // its own columns into 129..129+originalCount-1 again)
             if (g_lastUploadedExtras != 0) {
@@ -466,6 +492,7 @@ namespace {
         }
         const int extras = g_frameExtras;
         if (originalCount + extras == 0 && g_lastUploadedExtras == 0) {
+            RememberOffsets(b);
             return false;
         }
         struct Entry {
@@ -477,6 +504,7 @@ namespace {
         const int total = originals + extras;
         if (total > kSpriteLast - kSpriteFirst + 1) {
             g_lastUploadedExtras = 0;
+            g_offsetsValid = false;
             return false; // (never with the 24-column reserve)
         }
         combined.resize(static_cast<size_t>(total));
@@ -531,6 +559,7 @@ namespace {
         for (int n = kSpriteFirst + total; n <= kSpriteLast; n++) {
             v[0x8200 + n] = 0;
         }
+        RememberOffsets(b);
         g_lastUploadedExtras = extras;
         return false;
     }

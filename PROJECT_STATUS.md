@@ -1,15 +1,16 @@
 # Street Hoops Recomp — état du projet
 
-Dernière mise à jour : 2026-12-24 (CachyOS Linux x86-64, Ryzen 7 9800X3D, RTX 3090 24 Go).
+Dernière mise à jour : 2026-12-29 (CachyOS Linux x86-64, Ryzen 7 9800X3D, RTX 3090 24 Go).
 
 ## Résumé
 
-Street Hoops Recomp **v0.2.3** est une recompilation native de Street Hoop / Street Slam / Dunk Dream (Data East,
+Street Hoops Recomp **v0.2.4** est une recompilation native de Street Hoop / Street Slam / Dunk Dream (Data East,
 Neo Geo MVS, 1994, set MAME `strhoop`) construite sur **Neogecomp** (`tmcleroy/neogecomp`, commit `781bbe871c3b808a44ea72e08991f0e8033c096b`, GPL-3.0-only ; derniers commits Street
-Hoops `7811827`, `c8405eb`, `ccbf7d3` et `1abda0f`). Le 68000 et le Z80 sont traduits statiquement en
+Hoops `7811827`, `c8405eb`, `ccbf7d3`, `1abda0f` et `3a7f860`). Le 68000 et le Z80 sont traduits statiquement en
 C++ à partir des ROMs de l'utilisateur ; le jeu démarre directement, en 16:9 réel sur tout le terrain, avec HUD
 repositionné, overlays centrés, profil graphique **Dev preference** par défaut, shaders CRT optionnels et
-interface française/anglaise. La Résolution interne ×2/×3/×4 et les préréglages HD ont été retirés en v0.2.3.
+interface française/anglaise. La Résolution interne ×2/×3/×4 et les préréglages HD ont été retirés en v0.2.3 ;
+la v0.2.4 stabilise le grand score et le bandeau `3 POINT` pendant les super shoots à 3 points enflammés.
 
 ## Livrables
 
@@ -21,6 +22,25 @@ interface française/anglaise. La Résolution interne ×2/×3/×4 et les préré
 | `README.md`, `TEST_REPORT.md`, `CHANGELOG.md`, `THIRD_PARTY.md`, `PROJECT_STATUS.md` | documentation |
 | `release/StreetHoopsRecomp-windows-x64/` | dossier portable Windows (exe, DLL, shaders, licences, docs, `LANCER.bat`) |
 | `release/StreetHoopsRecomp-windows-x64.zip` | archive portable Windows **sans ROM ni BIOS** |
+
+## Correctif v0.2.4 (super shoot 3 points enflammé : score stable en 16:9)
+
+1. **Cause** : quand le VBlank du jeu déborde (images 13188, 13191 et 13196 de l'événement de référence) ou que
+   l'upload/relocalisation des sprites arrive après la ligne 15, les colonnes fixes (grand score, `3 POINT`)
+   restent affichées alors que `ClearWide` a remis `sceneOffset` à 0 ; elles perdaient leur décalage `-shift` et
+   sautaient de 43 px (ou se décalaient sur les premières lignes) jusqu'à la relocalisation suivante. En 4:3,
+   aucun `sceneOffset` n'est utilisé : le défaut est propre au 16:9.
+2. **Correctif** (`games/strhoop/src/game.cpp`) : les offsets de la dernière relocalisation réussie sont mémorisés
+   (`RememberOffsets`) et restaurés dans `WideScenery` tant que la relocalisation de la trame n'a pas tourné, sur
+   une suite consécutive de trames larges ; dès qu'elle tourne, elle réécrit les offsets courants. L'état est
+   invalidé hors match, après chargement ou changement de mode. Aucun changement de RAM, VRAM, cycles ou logique.
+3. **Validation** : images 13192 et 13197 recentrées (grand score exactement à +43 px du 4:3), lignes 13191/13203
+   corrigées ; autres événements 3 points 22210..22295 et 14595..14680 recentrés ; 4:3 identique octet pour octet ;
+   RAM identique (0 octet sur 21 images) ; run complet 23 120 images auto 1 `full_gauge=1` : hash d'état identique
+   ligne pour ligne v0.2.3/v0.2.4 et logs identiques (76 107 instructions interprétées, 0 watchdog, 426 late
+   frames, Z80 631 461 / 1 561 908 328) ; headless Windows (Wine 11.23) identique au Linux (23 120 hashs
+   d'état identiques sur le run complet, images clés identiques au pixel) ; GUI Linux Vulkan + menu FR vérifiée ; `BUILD-WINDOWS.sh` corrigé
+   pour les chemins avec espaces.
 
 ## Changements v0.2.3 (profils simplifiés + build Windows x64)
 

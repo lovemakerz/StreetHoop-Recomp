@@ -95,15 +95,19 @@ fi
 
 echo "== 3/5 Configuration CMake Windows x64"
 export LLVM_MINGW="$LLVM"
-FETCH=""
-[ -d build/strhoop/_deps/faac-src ] && FETCH="$FETCH -DFETCHCONTENT_SOURCE_DIR_FAAC=$U/build/strhoop/_deps/faac-src"
-[ -d build/strhoop/_deps/libchdr-src ] && FETCH="$FETCH -DFETCHCONTENT_SOURCE_DIR_LIBCHDR=$U/build/strhoop/_deps/libchdr-src"
-[ -d build/strhoop/_deps/libogg-src ] && FETCH="$FETCH -DFETCHCONTENT_SOURCE_DIR_LIBOGG=$U/build/strhoop/_deps/libogg-src"
-[ -d build/strhoop/_deps/libvorbis-src ] && FETCH="$FETCH -DFETCHCONTENT_SOURCE_DIR_LIBVORBIS=$U/build/strhoop/_deps/libvorbis-src"
-[ -d build/strhoop/_deps/libarchive-src ] && FETCH="$FETCH -DFETCHCONTENT_SOURCE_DIR_LIBARCHIVE=$U/build/strhoop/_deps/libarchive-src"
+# (one quoted argument per source tree: the project folder may contain spaces)
+set --
+for dep in faac libchdr libogg libvorbis libarchive; do
+    case "$dep" in
+        faac) var=FAAC ;; libchdr) var=LIBCHDR ;; libogg) var=LIBOGG ;; libvorbis) var=LIBVORBIS ;; libarchive) var=LIBARCHIVE ;;
+    esac
+    if [ -d "build/strhoop/_deps/$dep-src" ]; then
+        set -- "$@" "-DFETCHCONTENT_SOURCE_DIR_$var=$U/build/strhoop/_deps/$dep-src"
+    fi
+done
 cmake -S "$U" -B "$U/build/win-strhoop" -G Ninja -DCMAKE_BUILD_TYPE=Release -DGAME=strhoop -DWORK_DIR="$U/work" \
     -DCMAKE_TOOLCHAIN_FILE="$U/tools/release/mingw-w64-clang.cmake" -DCMAKE_PREFIX_PATH="$SDL" \
-    -DZLIB_INCLUDE_DIR="$ZOUT/include" -DZLIB_LIBRARY="$ZOUT/lib/libz.a" -DCMAKE_EXE_LINKER_FLAGS="-static" $FETCH
+    -DZLIB_INCLUDE_DIR="$ZOUT/include" -DZLIB_LIBRARY="$ZOUT/lib/libz.a" -DCMAKE_EXE_LINKER_FLAGS="-static" "$@"
 
 echo "== 4/5 Compilation"
 ninja -C "$U/build/win-strhoop" game neogecomp-headless
